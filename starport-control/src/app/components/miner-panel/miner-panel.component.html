@@ -1,0 +1,28 @@
+@if (vm$ | async; as vm) {
+  <div class="panel">
+    <h2 class="panel-title">Mining Fleet</h2>
+
+    <div class="ship-card">
+      <div class="ship-card__info">
+        <span class="ship-card__icon">⛏</span>
+        <div class="ship-card__details">
+          <span class="ship-card__name">Rocky Ore Miner</span>
+          <div class="ship-card__stats">
+            <span class="stat">
+              <span class="stat__label">Owned</span>
+              <span class="stat__value">{{ vm.count }}</span>
+            </span>
+            <span class="stat">
+              <span class="stat__label">Rate</span>
+              <span class="stat__value">{{ vm.totalRate }}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button class="hud-btn" [disabled]="!vm.canAfford" (click)="buyMiner()">
+        Buy +1 &middot; {{ vm.nextCost }}
+      </button>
+    </div>
+  </div>
+}

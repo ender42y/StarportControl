@@ -1,0 +1,38 @@
+/* Global styles for Starport Control */
+
+/* Rajdhani for body text, Orbitron for numeric displays and the main title */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600&display=swap');
+
+/* CSS custom properties — used throughout component SCSS files */
+:root {
+  --orange: #f4921a;
+  --orange-dim: rgba(244, 146, 26, 0.4);
+  --orange-glow: 0 0 8px rgba(244, 146, 26, 0.8);
+  --bg-panel: rgba(10, 18, 18, 0.9);
+  --border-panel: 1px solid rgba(244, 146, 26, 0.35);
+  --text-dim: #5a7070;
+  --text-mid: #8aaaaa;
+}
+
+/* Minimal reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #080c0c;
+  color: #c8d8d8;
+  font-family: 'Rajdhani', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent iOS from zooming on range inputs */
+input[type="range"] {
+  touch-action: none;
+}

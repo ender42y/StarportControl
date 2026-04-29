@@ -1,0 +1,105 @@
+@if (vm$ | async; as vm) {
+  <div class="panel">
+
+    <!-- Mining Fleet -->
+    <section class="fleet-section">
+      <h2 class="section-title">Mining Fleet</h2>
+
+      <div class="ship-card">
+        <div class="ship-card__info">
+          <span class="ship-card__icon">⛏</span>
+          <div class="ship-card__details">
+            <span class="ship-card__name">Rocky Ore Miner</span>
+            <div class="ship-card__stats">
+              <span class="stat">
+                <span class="stat__label">Owned</span>
+                <span class="stat__value">{{ vm.minerCount }}</span>
+              </span>
+              <span class="stat">
+                <span class="stat__label">Rate</span>
+                <span class="stat__value">{{ vm.minerTotalRate }}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hud-btn"
+          [disabled]="!vm.canAffordMiner"
+          (click)="buyMiner()"
+        >
+          Buy +1 &middot; {{ vm.minerCost }}
+        </button>
+      </div>
+    </section>
+
+    <!-- Trade Fleet -->
+    <section class="fleet-section">
+      <h2 class="section-title">Trade Fleet</h2>
+
+      <div class="ship-card">
+        <div class="ship-card__info">
+          <span class="ship-card__icon">🚀</span>
+          <div class="ship-card__details">
+            <span class="ship-card__name">Basic Trader</span>
+            <div class="ship-card__stats">
+              <span class="stat">
+                <span class="stat__label">Owned</span>
+                <span class="stat__value">{{ vm.traderCount }}</span>
+              </span>
+              <span class="stat">
+                <span class="stat__label">Throughput</span>
+                <span class="stat__value">{{ vm.traderThroughput }}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trip progress bar — only shown in discrete mode (low trader count) -->
+        @if (vm.showTripBar) {
+          <div class="trip-progress">
+            <div class="trip-progress__label">
+              <span class="label-text">Trip Progress</span>
+            </div>
+            <div class="hud-bar">
+              <div class="hud-bar__fill" [style.width.%]="vm.tripProgressPercent"></div>
+            </div>
+          </div>
+        }
+
+        <!-- Cargo ratio slider -->
+        <div class="cargo-ratio">
+          <div class="cargo-ratio__header">
+            <span class="label-text">Ore Ratio</span>
+            <span class="cargo-ratio__value">{{ vm.cargoRatioOre }}%</span>
+          </div>
+          <input
+            type="range"
+            class="hud-slider"
+            min="0"
+            max="100"
+            [value]="vm.cargoRatioOre"
+            (input)="onCargoRatioChange($event)"
+          />
+        </div>
+
+        <!-- Haul efficiency indicator -->
+        <div class="haul-efficiency">
+          <span class="label-text">Haul Efficiency</span>
+          <span class="haul-efficiency__value" [ngClass]="vm.haulEfficiencyClass">
+            {{ vm.haulEfficiencyPercent.toFixed(0) }}%
+          </span>
+        </div>
+
+        <button
+          class="hud-btn"
+          [disabled]="!vm.canAffordTrader"
+          (click)="buyTrader()"
+        >
+          Buy +1 &middot; {{ vm.traderCost }}
+        </button>
+      </div>
+    </section>
+
+  </div>
+}

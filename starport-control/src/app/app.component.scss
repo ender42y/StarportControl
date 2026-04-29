@@ -1,0 +1,49 @@
+.hud-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(244, 146, 26, 0.2);
+}
+
+.hud-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.2rem;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hud-subtitle {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hud-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  // Two columns on tablet
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  // Four columns on desktop: miner | cargo | trader | ledger
+  @media (min-width: 1000px) {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}

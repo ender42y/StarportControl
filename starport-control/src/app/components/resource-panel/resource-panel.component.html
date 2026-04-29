@@ -1,0 +1,36 @@
+@if (vm$ | async; as vm) {
+  <div class="panel">
+    <h2 class="panel__title">Starport Cargo Hold</h2>
+
+    <div class="ore-bin">
+      <div class="ore-bin__header">
+        <span class="ore-bin__label">Rocky Ore</span>
+        <span class="ore-bin__amount">
+          {{ vm.oreBinAmount }}
+          <span class="ore-bin__capacity">/ {{ vm.oreBinCapacity }} T</span>
+        </span>
+      </div>
+
+      <div class="hud-bar">
+        <div
+          class="hud-bar__fill"
+          [style.width.%]="vm.fillPercent"
+        ></div>
+      </div>
+
+      <div class="ore-bin__footer">
+        <div class="ore-bin__rates">
+          <span class="rate rate--inflow">
+            <span class="rate__label">Inflow</span>
+            <span class="rate__value">+{{ vm.inflowRatePerSec }}</span>
+          </span>
+          <span class="rate rate--outflow">
+            <span class="rate__label">Outflow</span>
+            <span class="rate__value">-{{ vm.outflowRatePerSec }}</span>
+          </span>
+        </div>
+        <span class="ore-bin__pct">{{ vm.fillPercentLabel }}</span>
+      </div>
+    </div>
+  </div>
+}

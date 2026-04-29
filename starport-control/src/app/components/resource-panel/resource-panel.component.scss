@@ -1,0 +1,98 @@
+@use '../../styles/hud-panel' as *;
+
+.panel {
+  @include hud-panel;
+}
+
+.panel__title {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+  margin-bottom: 1.25rem;
+}
+
+.ore-bin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ore-bin__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ore-bin__label {
+  @include hud-label;
+}
+
+.ore-bin__amount {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+}
+
+.ore-bin__capacity {
+  font-size: 0.7rem;
+  color: var(--text-mid);
+}
+
+/* Progress bar — 6px tall, no border-radius (angular/sharp look) */
+.hud-bar {
+  height: 6px;
+  background: rgba(244, 146, 26, 0.12);
+  border: 1px solid rgba(244, 146, 26, 0.2);
+
+  .hud-bar__fill {
+    height: 100%;
+    background: var(--orange);
+    box-shadow: 0 0 6px rgba(244, 146, 26, 0.6);
+    transition: width 0.3s linear;
+  }
+}
+
+.ore-bin__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.ore-bin__rates {
+  display: flex;
+  gap: 1rem;
+}
+
+.rate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.rate__label {
+  @include hud-label;
+  font-size: 0.6rem;
+}
+
+.rate__value {
+  font-size: 0.75rem;
+  font-family: 'Orbitron', monospace;
+  color: var(--text-mid);
+}
+
+.rate--inflow .rate__value {
+  color: #5ec47a; /* green for positive inflow */
+}
+
+.rate--outflow .rate__value {
+  color: #e07050; /* warm red for outflow */
+}
+
+.ore-bin__pct {
+  @include hud-value;
+  font-size: 1.4rem;
+}

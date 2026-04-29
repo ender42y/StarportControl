@@ -1,0 +1,100 @@
+@use '../../styles/hud-panel' as *;
+
+.panel {
+  @include hud-panel;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+}
+
+.ship-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(244, 146, 26, 0.12);
+  background: rgba(244, 146, 26, 0.03);
+}
+
+.ship-card__info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ship-card__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(244, 146, 26, 0.5));
+}
+
+.ship-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.ship-card__name {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.ship-card__stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.stat__label {
+  @include hud-label;
+  font-size: 0.58rem;
+}
+
+.stat__value {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+}
+
+.hud-btn {
+  background: transparent;
+  border: 1px solid var(--orange-dim);
+  color: var(--orange);
+  font-family: 'Rajdhani', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  cursor: pointer;
+  transition: background 150ms, box-shadow 150ms;
+  align-self: flex-start;
+  width: 100%;
+
+  &:hover:not(:disabled) {
+    background: rgba(244, 146, 26, 0.15);
+    box-shadow: var(--orange-glow);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,29 @@
+@if (vm$ | async; as vm) {
+  <div class="panel">
+    <h2 class="panel__title">Station Ledger</h2>
+
+    <div class="ledger-row ledger-row--credits">
+      <span class="ledger-row__label">Credits</span>
+      <span class="ledger-row__value ledger-row__value--large">{{ vm.credits }}</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="ledger-row">
+      <span class="ledger-row__label">Total Ore Hauled</span>
+      <span class="ledger-row__value">{{ vm.totalOreHauled }}</span>
+    </div>
+
+    <div class="ledger-row">
+      <span class="ledger-row__label">Lifetime Earnings</span>
+      <span class="ledger-row__value">{{ vm.totalCreditsEarned }}</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="ledger-row ledger-row--rate">
+      <span class="ledger-row__label">Income Rate</span>
+      <span class="ledger-row__value ledger-row__value--rate">{{ vm.creditsPerHour }}</span>
+    </div>
+  </div>
+}

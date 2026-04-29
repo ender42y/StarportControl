@@ -1,0 +1,59 @@
+@if (vm$ | async; as vm) {
+  <div class="panel">
+    <h2 class="panel-title">Trade Fleet</h2>
+
+    <div class="ship-card">
+      <div class="ship-card__info">
+        <span class="ship-card__icon">🚀</span>
+        <div class="ship-card__details">
+          <span class="ship-card__name">Basic Trader</span>
+          <div class="ship-card__stats">
+            <span class="stat">
+              <span class="stat__label">Owned</span>
+              <span class="stat__value">{{ vm.count }}</span>
+            </span>
+            <span class="stat">
+              <span class="stat__label">Throughput</span>
+              <span class="stat__value">{{ vm.throughput }}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      @if (vm.showTripBar) {
+        <div class="trip-progress">
+          <span class="label-text">Trip Progress</span>
+          <div class="hud-bar">
+            <div class="hud-bar__fill" [style.width.%]="vm.tripProgressPercent"></div>
+          </div>
+        </div>
+      }
+
+      <div class="cargo-ratio">
+        <div class="cargo-ratio__header">
+          <span class="label-text">Ore Ratio</span>
+          <span class="cargo-ratio__value">{{ vm.cargoRatioOre }}%</span>
+        </div>
+        <input
+          type="range"
+          class="hud-slider"
+          min="0"
+          max="100"
+          [value]="vm.cargoRatioOre"
+          (input)="onCargoRatioChange($event)"
+        />
+      </div>
+
+      <div class="haul-efficiency">
+        <span class="label-text">Haul Efficiency</span>
+        <span class="haul-efficiency__value" [ngClass]="vm.haulEfficiencyClass">
+          {{ vm.haulEfficiencyPercent.toFixed(0) }}%
+        </span>
+      </div>
+
+      <button class="hud-btn" [disabled]="!vm.canAfford" (click)="buyTrader()">
+        Buy +1 &middot; {{ vm.nextCost }}
+      </button>
+    </div>
+  </div>
+}

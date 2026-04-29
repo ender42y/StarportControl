@@ -1,0 +1,178 @@
+
+<style>
+  :root { --accent: #378ADD; --accent-light: #E6F1FB; --accent-dark: #0C447C; --ore: #BA7517; --ore-light: #FAEEDA; --metal: #185FA5; --metal-light: #E6F1FB; --muted: var(--color-text-secondary); }
+  .gdd { font-family: var(--font-sans); max-width: 680px; padding: 0.5rem 0 2rem; }
+  .gdd-header { border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .gdd-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .gdd-sub { font-size: 13px; color: var(--muted); margin: 0; }
+  .section { margin-bottom: 2rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; }
+  .prose { font-size: 15px; color: var(--color-text-primary); line-height: 1.7; margin: 0 0 0.75rem; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 1rem 0; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: var(--border-radius-md); margin: 0 4px 4px 0; }
+  .tag-ore { background: var(--ore-light); color: var(--ore); }
+  .tag-metal { background: var(--metal-light); color: var(--metal); }
+  .rule-row { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-label { font-size: 13px; font-weight: 500; color: var(--color-text-primary); min-width: 140px; flex-shrink: 0; }
+  .rule-value { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .v1-boundary { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-left: 3px solid var(--accent); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .v1-boundary-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; }
+  .v1-boundary-body { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+  .loop-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 1rem 0; }
+  .loop-step { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 12px; font-size: 13px; color: var(--color-text-primary); white-space: nowrap; }
+  .loop-arrow { font-size: 13px; color: var(--muted); }
+  .warn-box { background: #FAEEDA; border: 0.5px solid #EF9F27; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin: 1rem 0; }
+  .warn-box p { font-size: 13px; color: #633806; margin: 0; line-height: 1.5; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 2rem 0; }
+  .v2-list { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .v2-list li { font-size: 13px; color: var(--muted); padding: 4px 0; display: flex; gap: 8px; }
+  .v2-list li::before { content: "—"; color: var(--color-border-secondary); flex-shrink: 0; }
+</style>
+
+<div class="gdd">
+  <div class="gdd-header">
+    <p class="gdd-title">Starport Control — game design document</p>
+    <p class="gdd-sub">v1.0 scope · draft 1</p>
+  </div>
+
+  <div class="section">
+    <p class="section-label">01 · vision</p>
+    <p class="prose">A casual space idle game where the player manages a small starport, balancing the inflow of mined resources against outbound trade. Inspired by the economic loops of Elite Dangerous — mining, trade, and colony building — but distilled into a low-friction idle format: check in, rebalance, go live your life.</p>
+    <p class="prose">Tone sits close to Cookie Clicker: numbers tick up satisfyingly fast early on, the interface is readable at a glance, and optimization is available for players who want it but never required.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">02 · core loop</p>
+    <div class="loop-flow">
+      <div class="loop-step">Miner extracts ore</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">Bin fills up</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">Trader exports</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">Credits returned</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">Spend on upgrades</div>
+    </div>
+    <p class="prose">The player watches two resource bins slowly fill and drain. The interesting decision is balancing miner output rates against trader export rates, managed via a fleet-wide cargo dial on the trader.</p>
+    <div class="warn-box"><p>Design note: the cargo dial is a preference, not a hard lock. If a resource bin is empty, the trader pulls from whatever is available — unless that resource is set to 0%, in which case the trader flies half-full. This creates a deliberate efficiency cost for intentional stockpiling. A "haul efficiency" indicator on the trader card should surface this to the player.</p></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">03 · resources</p>
+    <p class="prose">Two raw resource types in v1:</p>
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-ore">rocky ore</span></p>
+        <p class="card-body">Starter resource. Abundant, low value per unit. Unlocked immediately. Mined by rocky ore miner class.</p>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-metal">light metals</span></p>
+        <p class="card-body">Second resource. Less abundant, higher value. Unlocked via progression gate. Requires dedicated miner class.</p>
+      </div>
+    </div>
+    <p class="prose">Both resources are exported as raw goods by the same trader fleet. Processed/manufactured goods are a v2 feature.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">04 · ships</p>
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-title">Miner ships</p>
+        <p class="card-body">One resource type per miner class. No dial — resource allocation is controlled by how many of each class the player owns. Ships are not individually simulated: fleet count × upgraded rate = resource/second added to the bin each tick.</p>
+      </div>
+      <div class="card">
+        <p class="card-title">Trader ships</p>
+        <p class="card-body">Single fleet, fleet-wide cargo dial. Dial sets preferred export ratio between ore and metals (e.g. 70/30). Flexible fill when a bin runs dry. Hard exclusion at 0% — ship flies half-full rather than pulling from excluded resource.</p>
+      </div>
+    </div>
+    <div class="rule-row" style="margin-top:1rem;">
+      <span class="rule-label">Capacity scaling</span>
+      <span class="rule-value">Linear per upgrade tier. Higher tier = higher rate multiplier, not more simulated vessels.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Purchase cost</span>
+      <span class="rule-value">Credits only. Exponential price curve to naturally slow mid-late game.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Hangar space</span>
+      <span class="rule-value">Not a constraint in v1. Ship count is a pure credit purchase. (v2 hook.)</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">05 · station & bins</p>
+    <div class="rule-row">
+      <span class="rule-label">Bin behavior</span>
+      <span class="rule-value">Each resource has a bin with a capacity limit. Per tick: net delta (inflow minus outflow) is calculated once and applied. Bins cap at 100% — excess inflow is simply not gathered until outflow creates headroom.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">No overflow loss</span>
+      <span class="rule-value">Nothing is destroyed. Full bins just pause gathering. Creates pressure to buy more traders.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Station upgrades</span>
+      <span class="rule-value">Add-ons purchased with credits. Larger bins are the first tier. Processing facilities (refinery, gas condenser, water purifier) are v2 unlocks.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Trade price</span>
+      <span class="rule-value">Base credit value per unit of each resource. Boom/bust price variance is a planned v2 feature.</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">06 · progression</p>
+    <div class="rule-row">
+      <span class="rule-label">Early game</span>
+      <span class="rule-value">Numbers tick up fast. Intentional — the player should feel momentum immediately and not stall until exponential upgrade costs kick in mid-game.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Unlock gates</span>
+      <span class="rule-value">Soft cumulative haul milestones (e.g. "haul 1,000 tons to unlock tier 2 ship"). Gates are things the player does naturally — they are discovery moments, not walls.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label">Light metals unlock</span>
+      <span class="rule-value">Reached via natural play. Requires purchasing a dedicated miner class. Introduces the cargo dial decision on traders.</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">07 · offline progress</p>
+    <p class="prose">Ships continue running while the app is closed. On return, the game calculates elapsed time and applies the net resource delta and credit earnings, capped at bin limits. Designed for 5–10 minute check-in sessions followed by 1–2 hour offline intervals.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p class="section-label">08 · v1 boundary</p>
+    <div class="v1-boundary">
+      <p class="v1-boundary-title">Everything below this line is v2 or later</p>
+      <p class="v1-boundary-body">This boundary exists to protect scope. Features below are good ideas — they are explicitly deferred, not forgotten.</p>
+    </div>
+    <ul class="v2-list">
+      <li>Boom/bust trade price variance (galaxy market)</li>
+      <li>Additional resource types: liquids (water), gases</li>
+      <li>Processing facilities: refinery, gas condenser, water purifier</li>
+      <li>Manufactured/improved goods trade track</li>
+      <li>Hangar capacity as a station constraint</li>
+      <li>Trader specializations beyond the dial system</li>
+      <li>Multiple star systems / colony expansion</li>
+    </ul>
+  </div>
+</div>

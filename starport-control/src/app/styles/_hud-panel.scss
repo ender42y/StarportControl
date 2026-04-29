@@ -1,0 +1,36 @@
+// Shared HUD panel mixins — the Elite Dangerous-inspired angled-corner look.
+// Import this file in any component SCSS that needs panel or label styling.
+
+@mixin hud-panel {
+  background: var(--bg-panel);
+  border: var(--border-panel);
+  // Classic ED angled corners: cut off the top-left and bottom-right at 12px
+  clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+
+  // Tiny accent dot in the clipped corner — gives the panel a finished look
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 4px;
+    height: 4px;
+    background: var(--orange);
+    box-shadow: var(--orange-glow);
+  }
+}
+
+@mixin hud-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+@mixin hud-value {
+  font-family: 'Orbitron', monospace;
+  color: var(--orange);
+  text-shadow: var(--orange-glow);
+}
